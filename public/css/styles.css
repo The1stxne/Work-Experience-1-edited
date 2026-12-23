@@ -198,7 +198,7 @@ img {
 }
 
 .site-header--home .container {
-  flex-wrap: wrap;
+  flex-wrap: normal;
 }
 
 .site-header--home nav {
@@ -206,7 +206,7 @@ img {
 }
 
 .site-header--home .nav-links {
-  flex-wrap: wrap;
+  flex-wrap: normal;
   gap: 0;
 }
 
@@ -217,7 +217,7 @@ img {
 .site-header--home .nav-links a {
   display: block;
   padding: 0 14px;
-  white-space: wrap;   /* changed nowrap */
+  white-space: nowrap;   
 }
 
 .site-header--home .nav-links li:last-child {
@@ -239,7 +239,7 @@ img {
 
 .hero-inner {
   display: flex;
-  flex-direction: column;        /* changed flex direction */
+  flex-direction: row;
   align-items: center;
   gap: 56px;
 }
@@ -749,73 +749,118 @@ img {
 }
 
 
-
-/* Small phones */
-@media (max-width: 375px) {
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 40px;
-    }
-   
-}
-
 /* ---------Most iPhones--------*/
-@media (max-width: 440px) {
 
-  .nav-links {
-  display: flex;
+@media (max-width: 768px) {
+
+  .site-header--home .container {
   flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px 28px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
- .logo {
+ .hero-inner {
   display: flex;
-  justify-content: center;
+  flex-direction: column-reverse;
   align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--ink);
-  text-decoration: none;
-  width: 100%;
+  gap: 56px;
 }
+  h1 {
+    font-size: 40px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .feature-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 64px;
+  }
+
+  .feature-row--reverse .feature-media {
+    order: 0;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+
+  .site-header--home .container {
+  flex-wrap: wrap;
+}
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-body {
+    padding: 32px 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
 
   .playbook-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 28px;
 }
-    
-   .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 40px;
-    }
+
+ 
+
+
 }
 
-/* ----------Desktop---------- */
-@media (max-width: 1920px) {
 
-    .nav-links {
-  display: flex;
+
+
+@media (max-width: 480px) {
+
+  .site-header--home .container {
   flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px 28px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
-   .row {
-    max-width: 1920px;
-    width: 100%;
-   }
+  h1 {
+    font-size: 34px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-body {
+    padding: 32px 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .playbook-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
 }
